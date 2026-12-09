@@ -142,5 +142,59 @@ async function loginUser() {
     error ? error.message : "Login successful!";
     }
 </script>
+<section id="adminPanel" style="display:none;padding:20px;background:#111;color:white;">
+  <h2>ADMIN PANEL</h2>
+  <h3>Dashboard</h3>
+  <div id="adminInfo">Checking admin access...</div>
+
+  <button onclick="loadOrders()">সব অর্ডার দেখুন</button>
+  <div id="adminOrders"></div>
+
+  <button onclick="loadSupport()">Support Messages</button>
+  <div id="adminSupport"></div>
+</section>
+
+<script>
+async function openAdminPanel() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) return;
+
+  const { data, error } = await supabaseClient
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
+
+  if (error || data.role !== 'admin') {
+    document.getElementById('adminInfo').innerText = 'Access denied';
+    return;
+  }
+
+  document.getElementById('adminPanel').style.display = 'block';
+  document.getElementById('adminInfo').innerText = 'Admin access granted';
+}
+
+async function loadOrders() {
+  const { data, error } = await supabaseClient
+    .from('orders')
+    .select('*');
+
+  document.getElementById('adminOrders').innerText =
+    error ? error.message : JSON.stringify(data, null, 2);
+}
+
+async function loadSupport() {
+  const { data, error } = await supabaseClient
+    .from('support_messages')
+    .select('*');
+
+  document.getElementById('adminSupport').innerText =
+    error ? error.message : JSON.stringify(data, null, 2);
+}
+</script>
+<script>
+openAdminPanel();
+</script>
 </body>
 </html>
