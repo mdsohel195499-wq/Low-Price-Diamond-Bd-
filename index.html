@@ -1,40 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Low Price Diamond BD</title>
+<title>LOW PRICE DIAMOND BD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d20;color:white;font-family:Arial}
-header{background:#151b39;padding:18px;text-align:center}
-h1{color:#70baff;font-size:24px}
-.hero{text-align:center;padding:45px 15px;background:linear-gradient(135deg,#18265d,#54218b)}
-.hero h2{font-size:28px}
-button{background:#713cff;color:white;border:0;padding:12px 20px;border-radius:8px}
-.packages{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#171d39;padding:18px;border-radius:12px;text-align:center}
-.price{color:#65d5ff;font-weight:bold}
-footer{text-align:center;padding:25px;color:#aaa}
+body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif}
+header{background:#121d38;padding:20px;text-align:center}
+header h2{color:#55d6ff;margin:0}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px}
+button{background:#1769ff;color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold}
+.hero{text-align:center;padding:35px 15px}
+.hero h1{color:#55d6ff}
+.container{padding:15px;max-width:850px;margin:auto}
+.card{background:#14213e;padding:18px;margin:12px 0;border-radius:12px;border:1px solid #263b62}
+.price{color:#54e3b0;font-size:23px;font-weight:bold}
+input,textarea{width:100%;padding:13px;margin:7px 0;border-radius:7px;border:1px solid #52617b;background:#0c1530;color:white}
+h3{color:#55d6ff}
+section{margin-bottom:30px}
+footer{text-align:center;padding:25px;color:#9caac4}
 </style>
 </head>
 <body>
 <header>
-<h1>💎 LOW PRICE DIAMOND BD</h1>
-<p>Best Price • Trusted Service</p>
+<h2>💎 LOW PRICE DIAMOND BD</h2>
+<p>Free Fire Diamond Top Up</p>
 </header>
-<section class="hero">
-<h2>Free Fire Diamond Top Up</h2>
-<p>Get your diamonds at affordable prices!</p>
-<button onclick="document.getElementById('packages').scrollIntoView()">TOP UP NOW</button>
+
+<nav>
+<button onclick="go('packages')">Packages</button>
+<button onclick="go('login')">Login</button>
+<button onclick="go('orders')">My Orders</button>
+<button onclick="go('support')">Support</button>
+</nav>
+
+<div class="hero">
+<h1>Welcome to LOW PRICE DIAMOND BD</h1>
+<p>Choose your diamond package</p>
+<button onclick="go('packages')">Buy Diamonds</button>
+</div>
+
+<div class="container">
+<section id="packages">
+<h3>💎 Diamond Packages</h3>
+<div class="card"><h3>25 Diamonds</h3><p class="price">৳ Price: Update Soon</p><button onclick="buy('25 Diamonds')">Buy Now</button></div>
+<div class="card"><h3>50 Diamonds</h3><p class="price">৳ Price: Update Soon</p><button onclick="buy('50 Diamonds')">Buy Now</button></div>
+<div class="card"><h3>115 Diamonds</h3><p class="price">৳ Price: Update Soon</p><button onclick="buy('115 Diamonds')">Buy Now</button></div>
+<div class="card"><h3>240 Diamonds</h3><p class="price">৳ Price: Update Soon</p><button onclick="buy('240 Diamonds')">Buy Now</button></div>
 </section>
-<h2 style="text-align:center">Diamond Packages</h2>
-<section class="packages" id="packages">
-<div class="card"><h3>25 Diamonds</h3><p class="price">৳ 00</p><button>Buy Now</button></div>
-<div class="card"><h3>50 Diamonds</h3><p class="price">৳ 00</p><button>Buy Now</button></div>
-<div class="card"><h3>115 Diamonds</h3><p class="price">৳ 00</p><button>Buy Now</button></div>
-<div class="card"><h3>240 Diamonds</h3><p class="price">৳ 00</p><button>Buy Now</button></div>
+
+<section id="login">
+<h3>👤 Customer Login / Registration</h3>
+<div class="card">
+<input id="email" type="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password">
+<button onclick="demoLogin()">Login / Register (Demo)</button>
+<p id="loginMsg"></p>
+</div>
 </section>
-<footer>© 2026 Low Price Diamond BD</footer>
+
+<section id="payment">
+<h3>💳 Payment Instructions</h3>
+<div class="card">
+<p>bKash / Nagad: Admin-এর অনুমোদিত নম্বর এখানে যোগ করতে হবে।</p>
+<p>পেমেন্ট করার আগে নম্বর ও মূল্য Admin-এর কাছ থেকে নিশ্চিত করো।</p>
+</div>
+</section>
+
+<section id="orders">
+<h3>📦 My Orders</h3>
+<div class="card" id="orderList">এখনো কোনো Demo Order নেই।</div>
+</section>
+
+<section id="support">
+<h3>🎧 Human Support</h3>
+<div class="card">
+<input id="supportName" placeholder="Your Name">
+<textarea id="supportMsg" placeholder="Write your message"></textarea>
+<button onclick="support()">Send Message (Demo)</button>
+<p id="supportResult"></p>
+</div>
+</section>
+</div>
+
+<footer>© 2026 LOW PRICE DIAMOND BD</footer>
+
+<script>
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function buy(pkg){
+document.getElementById('orderList').innerText='Demo selected: '+pkg+'। বাস্তব অর্ডারের জন্য Backend লাগবে।';
+go('orders');
+}
+function demoLogin(){
+document.getElementById('loginMsg').innerText='এটি Demo মাত্র। বাস্তব Login চালু হয়নি।';
+}
+function support(){
+document.getElementById('supportResult').innerText='Demo message দেখানো হয়েছে। Admin-এর কাছে পাঠানো হয়নি।';
+}
+</script>
 </body>
 </html>
