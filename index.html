@@ -58,6 +58,7 @@ footer{text-align:center;padding:25px;color:#9caac4}
 <button onclick="registerUser()">Create Account</button>
 
 <button onclick="loginUser()">Login</button>
+<button onclick="resetPassword()">Forgot Password?</button>
 <p id="loginMsg"></p>
 </div>
 </section>
@@ -195,6 +196,21 @@ async function loadSupport() {
 </script>
 <script>
 openAdminPanel();
+async function resetPassword() {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    alert("আগে Email লিখুন");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+
+  document.getElementById("loginMsg").innerText =
+    error ? error.message : "Reset link sent to your email!";
+}
 </script>
 </body>
 </html>
