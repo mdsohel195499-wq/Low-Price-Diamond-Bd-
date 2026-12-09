@@ -101,5 +101,19 @@ function support(){
 document.getElementById('supportResult').innerText='Demo message দেখানো হয়েছে। Admin-এর কাছে পাঠানো হয়নি।';
 }
 </script>
-</body>
+  <!-- Supabase Database Connection -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = https://mebrzduusfrxffowvxcq.supabase.co";
+const SUPABASE_KEY = sb_publishable_3YqEBRnqnfpS81ogp9Xjag_4LlQSkzN 
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Supabase connection initialized!");
+</script>
+"</body>
 </html>
