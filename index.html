@@ -205,7 +205,7 @@ async function resetPassword() {
   }
 
   const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin
+  redirectTo: "https://mdsohel195499-wq.github.io/Low-Price-Diamond-Bd-/Reset.html"
   });
 
   document.getElementById("loginMsg").innerText =
