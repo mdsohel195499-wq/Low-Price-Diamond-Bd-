@@ -4,34 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LOW PRICE DIAMOND BD</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d1b;color:white;font-family:Arial,sans-serif}
 header{background:#121d38;padding:20px;text-align:center}
-header h2{color:#55d6ff;margin:0}
+header h2{color:#55d6ff}
 nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:14px}
-button{background:#1769ff;color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold}
+button{background:#1769ff;color:white;border:0;padding:11px 17px;border-radius:8px;font-weight:bold;margin:4px}
 .hero{text-align:center;padding:35px 15px}
 .hero h1{color:#55d6ff}
 .container{padding:15px;max-width:850px;margin:auto}
-.card{background:#14213e;padding:18px;margin:12px 0;border-radius:12px;border:1px solid #263b62}
+.card{background:#14213e;padding:18px;margin:12px 0;border-radius:12px;border:1px solid #263b62;overflow-wrap:anywhere}
 .price{color:#54e3b0;font-size:23px;font-weight:bold}
-input,textarea{width:100%;padding:13px;margin:7px 0;border-radius:7px;border:1px solid #52617b;background:#0c1530;color:white}
 h3{color:#55d6ff}
 section{margin-bottom:30px}
 footer{text-align:center;padding:25px;color:#9caac4}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
 </head>
+
 <body>
+
 <header>
 <h2>💎 LOW PRICE DIAMOND BD</h2>
 <p>Free Fire Diamond Top Up</p>
+<button onclick="logout()">Logout</button>
 </header>
 
 <nav>
 <button onclick="go('packages')">Packages</button>
-<button onclick="go('login')">Login</button>
 <button onclick="go('orders')">My Orders</button>
+<button onclick="go('payment')">Payment</button>
 <button onclick="go('support')">Support</button>
 </nav>
 
@@ -42,32 +46,32 @@ footer{text-align:center;padding:25px;color:#9caac4}
 </div>
 
 <div class="container">
+
 <section id="packages">
 <h3>💎 Diamond Packages</h3>
-<div class="card"><h3>25 Diamonds</h3><p class="price">৳ Price: Update Soon</p><button onclick="buy('25 Diamonds')">Buy Now</button></div>
-<div class="card"><h3>50 Diamonds</h3><p class="price">৳ Price: Update Soon</p><button onclick="buy('50 Diamonds')">Buy Now</button></div>
-<div class="card"><h3>115 Diamonds</h3><p class="price">৳ Price: Update Soon</p><button onclick="buy('115 Diamonds')">Buy Now</button></div>
-<div class="card"><h3>240 Diamonds</h3><p class="price">৳ Price: Update Soon</p><button onclick="buy('240 Diamonds')">Buy Now</button></div>
-</section>
 
-<section id="login">
-<h3>👤 Customer Login / Registration</h3>
 <div class="card">
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Password">
-<button onclick="registerUser()">Create Account</button>
-
-<button onclick="loginUser()">Login</button>
-<button onclick="resetPassword()">Forgot Password?</button>
-<p id="loginMsg"></p>
+<h3>25 Diamonds</h3>
+<p class="price">৳ Price: Update Soon</p>
+<button onclick="buy('25 Diamonds')">Buy Now</button>
 </div>
-</section>
 
-<section id="payment">
-<h3>💳 Payment Instructions</h3>
 <div class="card">
-<p>bKash / Nagad: Admin-এর অনুমোদিত নম্বর এখানে যোগ করতে হবে।</p>
-<p>পেমেন্ট করার আগে নম্বর ও মূল্য Admin-এর কাছ থেকে নিশ্চিত করো।</p>
+<h3>50 Diamonds</h3>
+<p class="price">৳ Price: Update Soon</p>
+<button onclick="buy('50 Diamonds')">Buy Now</button>
+</div>
+
+<div class="card">
+<h3>115 Diamonds</h3>
+<p class="price">৳ Price: Update Soon</p>
+<button onclick="buy('115 Diamonds')">Buy Now</button>
+</div>
+
+<div class="card">
+<h3>240 Diamonds</h3>
+<p class="price">৳ Price: Update Soon</p>
+<button onclick="buy('240 Diamonds')">Buy Now</button>
 </div>
 </section>
 
@@ -76,141 +80,125 @@ footer{text-align:center;padding:25px;color:#9caac4}
 <div class="card" id="orderList">এখনো কোনো Demo Order নেই।</div>
 </section>
 
+<section id="payment">
+<h3>💳 Payment Instructions</h3>
+<div class="card">
+<p>bKash / Nagad: Admin-এর অনুমোদিত নম্বর এখানে যোগ করতে হবে।</p>
+<p>পেমেন্ট করার আগে নম্বর ও মূল্য নিশ্চিত করো।</p>
+</div>
+</section>
+
 <section id="support">
 <h3>🎧 Human Support</h3>
 <div class="card">
 <input id="supportName" placeholder="Your Name">
 <textarea id="supportMsg" placeholder="Write your message"></textarea>
-<button onclick="support()">Send Message (Demo)</button>
+<button onclick="support()">Send Message</button>
 <p id="supportResult"></p>
 </div>
 </section>
+
+<section id="adminPanel" style="display:none">
+<h3>👑 ADMIN PANEL</h3>
+<div class="card">
+<p id="adminInfo">Checking admin access...</p>
+
+<button onclick="loadOrders()">সব অর্ডার দেখুন</button>
+<div id="adminOrders"></div>
+
+<button onclick="loadSupport()">Support Messages</button>
+<div id="adminSupport"></div>
+</div>
+</section>
+
 </div>
 
 <footer>© 2026 LOW PRICE DIAMOND BD</footer>
 
-<script>
-function go(id){
-document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-function buy(pkg){
-document.getElementById('orderList').innerText='Demo selected: '+pkg+'। বাস্তব অর্ডারের জন্য Backend লাগবে।';
-go('orders');
-}
-function demoLogin(){
-document.getElementById('loginMsg').innerText='এটি Demo মাত্র। বাস্তব Login চালু হয়নি।';
-}
-function support(){
-document.getElementById('supportResult').innerText='Demo message দেখানো হয়েছে। Admin-এর কাছে পাঠানো হয়নি।';
-}
-</script>
-<!-- Supabase Database Connection -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://mebrzduusfrxffowvxcq.supabase.co";
-const SUPABASE_KEY = "sb_publishable_3YqEBRnqnfpS81ogp9Xjag_4LlQSkzN"; 
-
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+"https://mebrzduusfrxffowvxcq.supabase.co",
+"sb_publishable_3YqEBRnqnfpS81ogp9Xjag_4LlQSkzN"
 );
 
-console.log("Supabase connection initialized!");
-async function registerUser() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+async function checkLogin(){
+const {data,error} = await supabaseClient.auth.getSession();
 
-  const { error } = await supabaseClient.auth.signUp({
-    email,
-    password
-  });
-
-  document.getElementById("loginMsg").innerText =
-    error ? error.message : "Registration successful!";
+if(error || !data.session){
+location.replace("index.html");
+return;
 }
 
-async function loginUser() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  document.getElementById("loginMsg").innerText =
-    error ? error.message : "Login successful!";
-    }
-</script>
-<section id="adminPanel" style="display:none;padding:20px;background:#111;color:white;">
-  <h2>ADMIN PANEL</h2>
-  <h3>Dashboard</h3>
-  <div id="adminInfo">Checking admin access...</div>
-
-  <button onclick="loadOrders()">সব অর্ডার দেখুন</button>
-  <div id="adminOrders"></div>
-
-  <button onclick="loadSupport()">Support Messages</button>
-  <div id="adminSupport"></div>
-</section>
-
-<script>
-async function openAdminPanel() {
-  const { data: { user } } = await supabaseClient.auth.getUser();
-
-  if (!user) return;
-
-  const { data, error } = await supabaseClient
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .single();
-
-  if (error || data.role !== 'admin') {
-    document.getElementById('adminInfo').innerText = 'Access denied';
-    return;
-  }
-
-  document.getElementById('adminPanel').style.display = 'block';
-  document.getElementById('adminInfo').innerText = 'Admin access granted';
-}
-
-async function loadOrders() {
-  const { data, error } = await supabaseClient
-    .from('orders')
-    .select('*');
-
-  document.getElementById('adminOrders').innerText =
-    error ? error.message : JSON.stringify(data, null, 2);
-}
-
-async function loadSupport() {
-  const { data, error } = await supabaseClient
-    .from('support_messages')
-    .select('*');
-
-  document.getElementById('adminSupport').innerText =
-    error ? error.message : JSON.stringify(data, null, 2);
-}
-</script>
-<script>
 openAdminPanel();
-async function resetPassword() {
-  const email = document.getElementById("email").value.trim();
-
-  if (!email) {
-    alert("আগে Email লিখুন");
-    return;
-  }
-
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-  redirectTo: "https://mdsohel195499-wq.github.io/Low-Price-Diamond-Bd-/Reset.html"
-  });
-
-  document.getElementById("loginMsg").innerText =
-    error ? error.message : "Reset link sent to your email!";
 }
+
+function go(id){
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
+}
+
+async function logout(){
+await supabaseClient.auth.signOut();
+location.replace("index.html");
+}
+
+function buy(pkg){
+document.getElementById("orderList").innerText =
+"Demo selected: "+pkg+
+"। বাস্তব অর্ডারের জন্য নিরাপদ Backend প্রয়োজন।";
+go("orders");
+}
+
+function support(){
+document.getElementById("supportResult").innerText =
+"Demo message। এখনো Support Database-এ পাঠানো হচ্ছে না।";
+}
+
+async function openAdminPanel(){
+const {data:{user}} = await supabaseClient.auth.getUser();
+
+if(!user) return;
+
+const {data,error} = await supabaseClient
+.from("profiles")
+.select("role")
+.eq("id",user.id)
+.single();
+
+if(error || !data || data.role !== "admin"){
+return;
+}
+
+document.getElementById("adminPanel").style.display="block";
+document.getElementById("adminInfo").innerText =
+"Admin access granted";
+}
+
+async function loadOrders(){
+const {data,error} = await supabaseClient
+.from("orders")
+.select("*");
+
+document.getElementById("adminOrders").innerHTML =
+error ? error.message :
+"<pre>"+JSON.stringify(data,null,2)+"</pre>";
+}
+
+async function loadSupport(){
+const {data,error} = await supabaseClient
+.from("support_messages")
+.select("*");
+
+document.getElementById("adminSupport").innerHTML =
+error ? error.message :
+"<pre>"+JSON.stringify(data,null,2)+"</pre>";
+}
+
+checkLogin();
 </script>
+
 </body>
 </html>
