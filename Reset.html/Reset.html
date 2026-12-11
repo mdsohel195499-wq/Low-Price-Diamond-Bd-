@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reset Password</title>
+</head>
+<body style="background:#111;color:white;text-align:center;padding:30px;font-family:Arial">
+
+  <h2>Reset Your Password</h2>
+
+  <input id="newPassword" type="password"
+    placeholder="Enter New Password">
+
+  <button onclick="updatePassword()">Update Password</button>
+  <p id="msg"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const supabaseClient = window.supabase.createClient(
+      "https://mebrzduusfrxffowvxcq.supabase.co",
+      "sb_publishable_3YqEBRnqnfpS81ogp9Xjag_4LlQSkzN"
+    );
+
+    async function updatePassword() {
+      const password = document.getElementById("newPassword").value;
+
+      if (password.length < 8) {
+        document.getElementById("msg").innerText =
+          "Password must be at least 8 characters.";
+        return;
+      }
+
+      const { error } = await supabaseClient.auth.updateUser({
+        password: password
+      });
+
+      document.getElementById("msg").innerText =
+        error ? error.message : "Password updated successfully!";
+    }
+  </script>
+</body>
+</html>
