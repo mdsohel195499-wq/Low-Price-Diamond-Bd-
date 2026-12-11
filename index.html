@@ -1,15 +1,34 @@
 <!DOCTYPE html>
-<html>
+<html lang="bn">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login - Low Price Diamond BD</title>
+<title>Login - LOW PRICE DIAMOND BD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1b;color:white;font-family:Arial;padding:25px}
+.box{max-width:420px;margin:65px auto;background:#14213e;padding:25px;border-radius:15px}
+h2{text-align:center;color:#55d6ff}
+input{width:100%;padding:14px;margin:9px 0;border-radius:8px;border:1px solid #52617b;background:#0c1530;color:white}
+button{width:100%;padding:13px;margin-top:10px;border:0;border-radius:8px;background:#1769ff;color:white;font-weight:bold}
+p{text-align:center}
+a{color:#55d6ff}
+#msg{color:#54e3b0}
+</style>
 </head>
 <body>
-<h2>LOW PRICE DIAMOND BD</h2>
-<input id="email" type="email" placeholder="Email">
+<div class="box">
+<h2>💎 LOW PRICE DIAMOND BD</h2>
+<p>Login to your account</p>
+
+<input id="email" type="email" placeholder="Email Address">
 <input id="password" type="password" placeholder="Password">
+
 <button onclick="loginUser()">Login</button>
-<p id="loginMsg"></p>
+<button onclick="registerUser()">Create Account</button>
+<p><a href="#" onclick="resetPassword()">Forgot Password?</a></p>
+<p id="msg"></p>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -21,14 +40,30 @@ const supabaseClient = window.supabase.createClient(
 async function loginUser(){
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
-
 const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-
 if(error){
-document.getElementById("loginMsg").innerText=error.message;
+document.getElementById("msg").innerText=error.message;
 }else{
 location.href="dashboard.html";
 }
+}
+
+async function registerUser(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const {error}=await supabaseClient.auth.signUp({email,password});
+document.getElementById("msg").innerText=
+error?error.message:"Registration successful. Email confirmation may be required.";
+}
+
+async function resetPassword(){
+const email=document.getElementById("email").value.trim();
+if(!email){alert("আগে Email লিখুন");return;}
+const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+redirectTo:"https://mdsohel195499-wq.github.io/Low-Price-Diamond-Bd-/Reset.html"
+});
+document.getElementById("msg").innerText=
+error?error.message:"Password reset link sent. Check your email.";
 }
 </script>
 </body>
