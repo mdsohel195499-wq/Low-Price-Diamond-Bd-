@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login - Low Price Diamond BD</title>
+</head>
+<body>
+<h2>LOW PRICE DIAMOND BD</h2>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="loginUser()">Login</button>
+<p id="loginMsg"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const supabaseClient = window.supabase.createClient(
+"https://mebrzduusfrxffowvxcq.supabase.co",
+"sb_publishable_3YqEBRnqnfpS81ogp9Xjag_4LlQSkzN"
+);
+
+async function loginUser(){
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+
+const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+
+if(error){
+document.getElementById("loginMsg").innerText=error.message;
+}else{
+location.href="dashboard.html";
+}
+}
+</script>
+</body>
+</html>
